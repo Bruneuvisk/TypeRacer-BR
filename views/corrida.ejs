@@ -1,0 +1,46 @@
+<section class="race">
+    <div class="race__top">
+        <h2>Sala <span class="badge">#<%= roomId %></span></h2>
+        <div class="race__actions">
+            <button id="startBtn" class="btn">Iniciar corrida</button>
+            <a href="/sala" class="btn btn--ghost">Voltar</a>
+        </div>
+    </div>
+
+
+    <% if (!text) { %>
+        <div class="flash flash--warning">Nenhum texto disponível. Volte e tente novamente.</div>
+        <% } else { %>
+            <div class="countdown" id="countdown"></div>
+
+
+            <article class="typing" data-length="<%= text.length %>">
+                <p id="reference" class="typing__reference">
+                    <%= text.content %>
+                </p>
+                <textarea id="input" class="typing__input" placeholder="Comece a digitar aqui" disabled></textarea>
+            </article>
+
+
+            <div class="hud">
+                <div class="stat"><span id="wpm">0</span><small>WPM</small></div>
+                <div class="stat"><span id="acc">100</span><small>% Acurácia</small></div>
+                <div class="progress">
+                    <div id="bar" class="progress__bar" style="width:0%"></div>
+                </div>
+            </div>
+
+
+            <div class="players" id="players"></div>
+
+
+            <script>
+                window.__RACE__ = {
+                    roomId: '<%= roomId %>',
+                    textId: '<%= text._id %>',
+                    username: '<%= (user && user.username) || "Convidado" %>'
+                };
+            </script>
+            <script src="/public/js/race.js" defer></script>
+            <% } %>
+</section>

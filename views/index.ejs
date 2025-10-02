@@ -1,0 +1,18 @@
+<section class="hero">
+  <div class="hero__content">
+    <h1>Treine sua digitação. Corra com amigos. <span class="grad">Em português.</span></h1>
+    <p>Crie uma sala e dispute quem digita mais rápido com alta precisão. Resultados em tempo real.</p>
+    <form action="/criar" method="post">
+      <button class="btn btn--lg">Criar corrida agora</button>
+    </form>
+  </div>
+</section>
+
+<section class="grid">
+  <% (texts || []).forEach(t => { %>
+    <article class="card">
+      <p class="card__text"><%= t.content %></p>
+      <small class="muted">Fonte: <%= t.source %></small>
+    </article>
+  <% }) %>
+</section>

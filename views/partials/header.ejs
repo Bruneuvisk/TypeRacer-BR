@@ -1,0 +1,25 @@
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/">
+      <img src="/public/img/logo.svg" alt="Logo" />
+      <span><%= appName %></span>
+    </a>
+
+    <nav class="nav__links">
+      <a href="/ranking" class="link">Ranking</a>
+      <a href="/sala" class="link">Salas</a>
+    </nav>
+
+    <div class="nav__auth">
+      <% if (user) { %>
+        <span class="hello">Olá, <strong><%= user.username %></strong></span>
+        <form action="/logout" method="post">
+          <button class="btn btn--ghost">Sair</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn">Entrar</a>
+        <a href="/register" class="btn btn--ghost">Criar conta</a>
+      <% } %>
+    </div>
+  </div>
+</header>
